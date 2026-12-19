@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: automation-website
+  labels:
+    app: automation-website
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: automation-website
+
+  template:
+    metadata:
+      labels:
+        app: automation-website
+
+    spec:
+      containers:
+        - name: automation-website
+          image: omshankar2002/automation-website:v1
+          ports:
+            - containerPort: 80
+
