@@ -63,17 +63,21 @@ pipeline {
         }
 
         stage('Deploy to Kubernetes') {
-            steps {
-                sh '''
-                    kubectl set image deployment/automation-website \
-                    automation-website=$DOCKERHUB_REPO:$BUILD_NUMBER
+    steps {
+        sh '''
+            kubectl apply -f k8s/deployment.yaml
+            kubectl apply -f k8s/service.yaml
 
-                    kubectl rollout status deployment/automation-website \
-                    --timeout=180s
-                '''
-            }
-        }
+            kubectl set image deployment/automation-website \
+            automation-website=$DOCKERHUB_REPO:$BUILD_NUMBER
+
+            kubectl rollout status deployment/automation-website \
+            --timeout=180s
+
+            kubectl get services
+        '''
     }
+}
 
     post {
         success {
