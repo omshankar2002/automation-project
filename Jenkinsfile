@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out application source code'
@@ -14,7 +15,6 @@ pipeline {
             steps {
                 echo 'Building website'
                 sh 'ls -la'
-                sh 'ls -la static'
             }
         }
 
@@ -23,7 +23,10 @@ pipeline {
                 echo 'Testing website files'
 
                 sh '''
-                    test -f static/index.html
+                    test -f index.html
+                    test -d assets
+                    test -d images
+
                     echo "Website files verified successfully"
                 '''
             }
